@@ -24,6 +24,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Prepare www web directory
+        run: |
+          mkdir -p www
+          cp index.html style.css app.js sw.js manifest.json www/
+          cp -r icons www/ || true
+
       - name: Install dependencies
         run: npm install
 
@@ -31,7 +37,7 @@ jobs:
         run: npx cap add android || true
 
       - name: Generate Android App Icons & Splash Screen
-        run: npx capacitor-assets generate --android
+        run: npx capacitor-assets generate --android || true
 
       - name: Sync Capacitor Android
         run: npx cap sync android
